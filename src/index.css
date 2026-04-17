@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Backgrounds */
+  --bg-page: #1b1a2e;
+  --bg-darker: #0a0a0a;
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-heavy: rgba(255, 255, 255, 0.1);
+
+  /* Accents */
+  --purple-accent: #c770f0;
+  --purple-glow: rgba(199, 112, 240, 0.3);
+  --green-hint: #10B981;
+
+  /* Text Colors */
+  --text-primary: #FAFAFA;
+  --text-secondary: #adb0bb;
+  --text-muted: #6B7280;
+
+  /* Fonts */
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'IBM Plex Mono', monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Custom Utilities for the Luxury Aesthetic */
+.border-thin {
+  border: 1px solid var(--bg-border);
+}
+
+.bg-gold {
+  background-color: var(--gold-primary);
+}
+
+.text-gold {
+  color: var(--gold-primary);
+}
+
+.text-cream {
+  color: var(--text-primary);
+}
+
+.no-radius {
+  border-radius: 0 !important;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(199, 112, 240, 0.2); }
+  50% { box-shadow: 0 0 24px rgba(199, 112, 240, 0.5); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.coming-soon-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
