@@ -6,6 +6,7 @@ import emailjs from '@emailjs/browser';
 const Home = () => {
     const [projects, setProjects] = useState([]);
     const [resume, setResume] = useState(null);
+    const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
@@ -99,14 +100,22 @@ const Home = () => {
                             <span className="text-[#adb0bb]">{">"} $ cat stack.txt</span>
                             <span className="text-[#c770f0] typewriter">full stack developer</span>
                         </div>
-                        <div className="mt-12">
+                        <div className="mt-12 flex flex-wrap gap-4">
                             {resume?.url && (
-                                <a
-                                    href={`${API_URL}/resume/download`}
-                                    className="inline-block px-10 py-4 bg-[#c770f0] text-[#000000] font-mono font-bold rounded-sm hover:purple-glow transition-all"
-                                >
-                                    DOWNLOAD CV
-                                </a>
+                                <>
+                                    <button
+                                        onClick={() => setIsResumeModalOpen(true)}
+                                        className="inline-block px-10 py-4 bg-[#c770f0] text-[#000000] font-mono font-bold rounded-sm hover:purple-glow transition-all"
+                                    >
+                                        VIEW CV
+                                    </button>
+                                    <a
+                                        href={`${API_URL}/resume/download`}
+                                        className="inline-flex items-center justify-center px-10 py-4 border border-[#c770f0] text-[#c770f0] font-mono font-bold rounded-sm hover:bg-[#c770f0]/10 transition-all"
+                                    >
+                                        DOWNLOAD
+                                    </a>
+                                </>
                             )}
                         </div>
                     </div>
@@ -321,6 +330,54 @@ const Home = () => {
                     </div>
                 </div>
             </footer>
+
+            {/* Resume Modal */}
+            {isResumeModalOpen && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 md:p-10">
+                    <div className="w-full max-w-5xl h-full max-h-[90vh] bg-[#0a0a0a] border border-[#c770f0]/30 rounded-sm flex flex-col overflow-hidden glass-morphic relative">
+                        {/* Modal Header */}
+                        <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#0a0a0a]">
+                            <div className="flex items-center gap-3">
+                                <span className="font-mono text-sm text-[#c770f0]">// resume_viewer.exe</span>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                <a
+                                    href={`${API_URL}/resume/download`}
+                                    className="flex items-center gap-2 px-4 py-2 bg-[#c770f0] text-[#000000] font-mono text-xs font-bold rounded-sm hover:purple-glow transition-all"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                    </svg>
+                                    DOWNLOAD
+                                </a>
+                                <button 
+                                    onClick={() => setIsResumeModalOpen(false)}
+                                    className="text-[#adb0bb] hover:text-red-500 transition-colors"
+                                >
+                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        {/* Modal Body */}
+                        <div className="flex-1 w-full bg-white/5 relative overflow-hidden">
+                            {resume?.url ? (
+                                <iframe 
+                                    src={resume.url} 
+                                    className="w-full h-full border-none"
+                                    title="Resume Document"
+                                />
+                            ) : (
+                                <div className="flex items-center justify-center h-full font-mono text-[#adb0bb]">
+                                    No document available.
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
