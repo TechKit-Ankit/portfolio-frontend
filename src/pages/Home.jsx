@@ -364,8 +364,8 @@ const Home = () => {
                         {/* Modal Body */}
                         <div className="flex-1 w-full bg-white/5 relative overflow-hidden">
                             {resume?.url ? (
-                                <iframe 
-                                    src={resume.url} 
+                                <iframe
+                                    src={`https://docs.google.com/viewer?url=${encodeURIComponent(resume.url)}&embedded=true`}
                                     className="w-full h-full border-none"
                                     title="Resume Document"
                                 />
